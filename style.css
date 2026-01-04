@@ -1,0 +1,231 @@
+/* --- DASAR & RESET --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0a192f;
+    color: white;
+    overflow-x: hidden; /* Mencegah scroll horizontal pada layar kecil */
+}
+
+/* --- NAVBAR (RESPONSIF) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 40, 80, 0.9);
+    padding: 10px 5%; /* Menggunakan persentase agar fleksibel */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img { height: 40px; }
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: #cfe8ff;
+    text-decoration: none; 
+    font-weight: 500;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.navbar ul li a:hover { color: #5fc3ff; }
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#searchForm { margin: 0; }
+
+input[type="text"] {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 150px; /* Ukuran default */
+    transition: 0.3s;
+}
+
+.blue-btn {
+    background: #5fc3ff;
+    border: none;
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap; /* Teks tidak turun ke bawah */
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    position: relative;
+    height: 80vh; /* Dikurangi sedikit agar lebih pas di layar PC/Laptop */
+    min-height: 500px;
+    background: url('Gedung.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(10,25,47,0.7);
+    top: 0;
+    left: 0;
+}
+
+.glass {
+    position: relative;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    z-index: 2;
+    width: 85%;
+    max-width: 700px;
+}
+
+.glass h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem); /* Ukuran font otomatis menyesuaikan layar */
+}
+
+/* --- SECTION & CONTAINERS --- */
+.section {
+    padding: 60px 5%; /* Lebih rapat di layar kecil */
+}
+
+.section h2, .subjudul {
+    font-size: 1.8rem;
+    color: #5fc3ff;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* GRID SYSTEM: Otomatis menyesuaikan jumlah kolom */
+.jurusan-container, .team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.jurusan-card, .team-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.jurusan-card img {
+    width: 100%;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.team-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    border: 3px solid #5fc3ff;
+}
+
+/* --- FOOTER --- */
+.footer {
+    padding: 30px 5%;
+    background: rgba(5, 10, 20, 0.9);
+    text-align: center;
+}
+
+/* --- MEDIA QUERIES (KUNCI RESPONSIVITAS) --- */
+
+/* Tablet & iPad (Layar dibawah 992px) */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+    .navbar ul {
+        gap: 15px;
+    }
+    .navbar ul li a {
+        font-size: 0.85rem;
+    }
+    input[type="text"] {
+        width: 120px;
+    }
+}
+
+/* Handphone Besar & Kecil (Layar dibawah 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column; /* Menu tumpuk ke bawah jika terlalu ramai */
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .navbar ul {
+        width: 100%;
+        justify-content: center;
+        padding: 0;
+        flex-wrap: wrap; /* Menu tidak terpotong layar */
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: center;
+    }
+
+    input[type="text"] {
+        width: 100%; /* Pencarian jadi lebar penuh di HP */
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    .section {
+        padding: 40px 20px;
+    }
+
+    .jurusan-container, .team-container {
+        grid-template-columns: 1fr; /* 1 kolom saja di HP agar tidak sempit */
+    }
+}
+
+/* Khusus PopUp agar tidak kegedean di HP */
+@media (max-width: 480px) {
+    .popup-content {
+        width: 90%;
+        padding: 20px;
+    }
+    .login-form input {
+        width: 100%;
+    }
+}
